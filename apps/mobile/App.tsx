@@ -71,12 +71,15 @@ function Companion() {
     return () => back.remove()
   }, [page])
   useEffect(() => {
-    if (page !== 'Connect a TV' || !active) return
+    if (!active) {
+      lan.stop()
+      return
+    }
     setDevices([])
     const events = lan.addListener('device', d => setDevices(old => [...old.filter(x => x.address !== d.address), d]))
     try { lan.discover() } catch { setNotice('Discovery unavailable. Enter the TV address.') }
     return () => { events.remove(); lan.stop() }
-  }, [page, active])
+  }, [active])
   useEffect(() => {
     setStatus(null)
     if (!session || !active) return
@@ -235,6 +238,13 @@ function Companion() {
         {!!notice && <Text accessibilityRole="alert" style={{ color: colors.error, fontSize: 16 }}>{notice}</Text>}
         {page === 'Home' && <>
           {connected}
+          {devices.length > 0 && <View style={{ gap: 8 }}>
+            {text('Nearby TVs', 20)}
+            {devices.map(d => button(d.name + ' · ' + d.address, () => {
+              setAddress(d.address)
+              go('Connect a TV')
+            }, 'tv-outline', true))}
+          </View>}
           <ImageBackground source={require('./assets/meridian-ridge.jpg')} imageStyle={{ borderRadius: 18 }}>
             <LinearGradient colors={['transparent', '#101014ed']} style={{ padding: 22, paddingTop: 95, borderRadius: 18 }}>
               <Text style={{ color: '#f4f1ec', fontWeight: '600', fontSize: 30, letterSpacing: -1 }}>Your videos, on your TV.</Text>
