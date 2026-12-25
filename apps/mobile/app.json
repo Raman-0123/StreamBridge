@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "StreamBridge",
+    "slug": "streambridge",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "com.streambridge.mobile",
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "com.streambridge.mobile",
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "Find and control your StreamBridge TV on Wi-Fi.",
+        "NSBonjourServices": [
+          "_streambridge._tcp"
+        ]
+      }
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Scan the pairing QR code on your TV.",
+          "recordAudioAndroid": false
+        }
+      ],
+      "expo-secure-store"
+    ]
+  }
+}

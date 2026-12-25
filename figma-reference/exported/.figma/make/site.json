@@ -1,0 +1,10 @@
+{
+  "description": "A personal media hub for TV and phone that lets users browse and play their own videos, connect authorized sources, and control TV playback remotely.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

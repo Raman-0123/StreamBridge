@@ -1,0 +1,160 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-canvas: var(--app-canvas);
+  --color-panel: var(--app-panel);
+  --color-raised: var(--app-raised);
+  --color-ink: var(--app-ink);
+  --color-quiet: var(--app-quiet);
+  --color-rule: var(--app-rule);
+  --color-accent: var(--app-accent);
+  --color-good: var(--app-good);
+  --color-problem: var(--app-problem);
+}
+
+@theme {
+  --color-sb-bg: #090b18;
+  --color-sb-bg-deep: #070914;
+  --color-sb-bg-secondary: #11152a;
+  --color-sb-surface: #1a1f38;
+  --color-sb-elevated: #232948;
+  --color-sb-border: rgba(184, 190, 213, 0.14);
+  --color-sb-border-strong: rgba(184, 190, 213, 0.24);
+  --color-sb-violet: #8b5cf6;
+  --color-sb-violet-deep: #6d4aff;
+  --color-sb-violet-soft: #b29aff;
+  --color-sb-cyan: #4dd6e8;
+  --color-sb-text: #f7f7ff;
+  --color-sb-text-secondary: #b8bed5;
+  --color-sb-text-muted: #7c84a6;
+  --color-sb-success: #46d6a1;
+  --color-sb-warning: #f5b84b;
+  --color-sb-error: #f26a78;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  [data-product] {
+    color-scheme: dark;
+    --app-canvas: #121315;
+    --app-panel: #1a1b1e;
+    --app-raised: #25262a;
+    --app-ink: #f4f1ec;
+    --app-quiet: #afafb4;
+    --app-rule: #333439;
+    --app-accent: #c5b4ec;
+    --app-good: #8ed4ae;
+    --app-problem: #ffac9e;
+  }
+  [data-product][data-theme='light'] {
+    color-scheme: light;
+    --app-canvas: #f7f4ee;
+    --app-panel: #efeae2;
+    --app-raised: #e7e0d7;
+    --app-ink: #232226;
+    --app-quiet: #57545b;
+    --app-rule: #d8d0c5;
+    --app-accent: #604686;
+    --app-good: #266747;
+    --app-problem: #9a3027;
+  }
+  [data-product] :where(button, input, select, textarea, summary, a):focus-visible,
+  [data-product] [data-dpad-focus='true']:focus {
+    outline: 3px solid var(--app-accent);
+    outline-offset: 4px;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #070914;
+    color: #f7f7ff;
+    font-family: var(--font-sans);
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid #4dd6e8;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Subtle studio backdrop glow & custom thin scrollbars */
+.sb-studio-bg {
+  background-color: #070914;
+  background-image:
+    radial-gradient(60% 45% at 22% 10%, rgba(109, 74, 255, 0.22), transparent 65%),
+    radial-gradient(50% 40% at 86% 24%, rgba(77, 214, 232, 0.14), transparent 65%),
+    radial-gradient(45% 40% at 55% 95%, rgba(139, 92, 246, 0.12), transparent 70%);
+}
+
+.sb-glass {
+  background: rgba(17, 21, 42, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sb-tv-focus {
+  outline: 3px solid #f7f7ff;
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 6px rgba(139, 92, 246, 0.65),
+    0 12px 32px rgba(109, 74, 255, 0.45);
+  transform: scale(1.03);
+}
+
+.sb-tv-focus-subtle {
+  box-shadow:
+    0 0 0 2px #f7f7ff,
+    0 0 0 5px rgba(77, 214, 232, 0.55),
+    0 8px 24px rgba(139, 92, 246, 0.35);
+}
+
+.sb-scroll-none::-webkit-scrollbar {
+  display: none;
+}
+.sb-scroll-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.sb-scroll-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.sb-scroll-thin::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+.sb-scroll-thin::-webkit-scrollbar-thumb {
+  background: rgba(184, 190, 213, 0.2);
+  border-radius: 999px;
+}
+.sb-scroll-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(184, 190, 213, 0.35);
+}
+
+@keyframes sb-pulse-ring {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+.animate-sb-pulse-ring {
+  animation: sb-pulse-ring 2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}

@@ -1,0 +1,17 @@
+**/.DS_Store
+**/node_modules/
+**/.gradle/
+**/.kotlin/
+**/.expo/
+**/build/
+**/.cxx/
+**/local.properties
+**/.xcode.env.local
+**/Pods/
+**/xcuserdata/
+**/.idea/
+**/*.jks
+**/*.keystore
+!apps/mobile/android/app/debug.keystore
+**/.env
+**/.env.local
